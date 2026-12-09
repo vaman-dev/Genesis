@@ -31,6 +31,7 @@ const fredoka = Fredoka({
 });
 
 import ClientCleanup from "./components/ClientCleanup";
+import { siteUrl } from "./lib/site-url";
 
 const title = "GENESIS 6 (2027) | Game Jam & Hackathon at AIT Pune";
 const description =
@@ -38,12 +39,37 @@ const description =
 const images = [{ url: "/assets/landing-master.webp", alt: "GENESIS 6 event artwork" }];
 
 export const metadata: Metadata = {
-  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+  metadataBase: siteUrl,
+  alternates: { canonical: siteUrl.toString() },
   title,
   description,
   keywords: ["GENESIS 6", "GENESIS 2027", "AIT Pune", "student game jam", "24-hour hackathon", "GDXR Club", "AR-VR Club"],
-  openGraph: { type: "website", title, description, images },
+  openGraph: {
+    type: "website",
+    url: siteUrl.toString(),
+    siteName: "GENESIS 6",
+    locale: "en_IN",
+    title,
+    description,
+    images: [{ ...images[0], width: 1440, height: 1024, type: "image/webp" }],
+  },
   twitter: { card: "summary_large_image", title, description, images },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": new URL("/#website", siteUrl).toString(),
+  name: "GENESIS 6",
+  alternateName: ["Genesis Six", "GENESIS 2027"],
+  url: siteUrl.toString(),
+  description,
+  inLanguage: "en",
 };
 
 export default function RootLayout({
@@ -57,6 +83,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${bangers.variable} ${lilitaOne.variable} ${fredoka.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#030015] text-white selection:bg-amber-500 selection:text-black">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
         <ClientCleanup />
         {children}
       </body>
