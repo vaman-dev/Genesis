@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
     "localhost",
     "127.0.0.1",
   ],
+  redirects: async () => [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "gdxr\\.online" }],
+      destination: "https://www.gdxr.online/:path*",
+      permanent: true,
+    },
+  ],
   headers: async () => {
     return [
       {
@@ -43,6 +51,19 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "no-store",
+          },
+          {
+            key: "Link",
+            value: '<https://www.gdxr.online/brochure>; rel="canonical"',
+          },
+        ],
+      },
+      {
+        source: "/documents/GENESIS_6_BROCHURE_.pdf",
+        headers: [
+          {
+            key: "Link",
+            value: '<https://www.gdxr.online/brochure>; rel="canonical"',
           },
         ],
       },

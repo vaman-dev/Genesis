@@ -154,6 +154,15 @@ Record material choices with status and evidence. Do not retroactively describe 
 - **Consequences:** Four mobile card-back requests total about 146 KB instead of about 835 KB in the supplied development audit. The loader remains visible but less obstructive. A local three-run production Lighthouse median improved from 75 to 83; the first run remained below 80, so this is not a field-performance guarantee.
 - **Verification / rollback:** See `docs/reports/PERFORMANCE_OPTIMIZATION_2026-12-03.md` for the same-profile Lighthouse runs and limitations. Revert the two component edits together to restore the former delivery and timing.
 
+## ADR-015: Preserve the visual homepage while consolidating Genesis search identity
+
+- **Status:** Accepted for implementation; production publication and Google indexing remain unverified.
+- **Date:** 2026-12-10.
+- **Context:** The organizer confirmed https://www.gdxr.online/ as the Genesis 6 homepage and requested discoverability for "Genesis Six" without changing visible text, artwork, composition, page order or interactions. Earlier metadata lacked a fixed canonical, sitemap, robots route and spelled-out site alias; the same brochure PDF is exposed at two URLs.
+- **Decision:** Keep all page/components/CSS/content/artwork unchanged. Centralize the canonical origin, emit consistent metadata and one escaped WebSite JSON-LD block with alternate names Genesis Six and GENESIS 2027, expose a homepage-only sitemap and crawlable robots file, and consolidate apex requests with a host-scoped permanent redirect. Give both PDF responses an HTTP Link canonical pointing to /brochure. Preserve existing title/description and social artwork. Do not fabricate Event rich-result details or add hidden keyword text.
+- **Consequences:** Search engines receive consistent homepage and brochure identity. No runtime UI dependencies or new packages are introduced. Next may serialize the root metadata URL without its trailing slash; the verifier compares normalized URL identities. Google ranking is not guaranteed; publication, ownership verification, sitemap submission and URL Inspection remain owner steps.
+- **Verification / rollback:** See docs/reports/SEO_READINESS_2026-12-10.md and scripts/verify-seo.mjs. Twelve local SEO checks and desktop/mobile browser smoke passed; lint/type generation/typecheck passed. Both build attempts compiled and generated routes but exited with an existing Next.js advisory blocker; further security/dependency work was deferred by the user. Roll back the owned SEO file set together; no visual file needs restoring.
+
 ## New decision template
 ```
 ## ADR-XXX: Title
